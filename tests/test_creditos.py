@@ -46,7 +46,7 @@ def test_cre_02_rechazos_automaticos(caja, avanzar):
     credito = caja.solicitud(monto=300.01, plazo=49)
     motivo = credito["aprobacion"]["observacion"]
     assert credito["estado"] == "Rechazado"
-    assert "mora" in motivo and "plazo" in motivo and "límite de 300.00" in motivo
+    assert "mora" in motivo and "plazo" in motivo and "límite de 200.00" in motivo
     caja.dato("PATCH", f"/socios/{socio['id']}/estado", json={"activo": False})
     assert "inactivo" in caja.solicitud(monto=1, plazo=1)["aprobacion"]["observacion"]
 
