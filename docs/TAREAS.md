@@ -19,6 +19,17 @@ Es una propuesta: pueden cambiarla. Creen un *issue* en GitHub por cada fila y a
 
 Las carpetas `schemas`, `services` y `controllers` tienen también un `__init__.py`, que se sube con la tarea 5. El proyecto arranca cuando están completas las tareas 1 a 10.
 
+## Tarea 02.04: pruebas unitarias
+
+| N.º | Tarea | Responsable |
+|---|---|---|
+| 13 | Configurar cobertura y documentar las pruebas | Pedro Gualoto |
+| 14 | Probar seguridad, contabilidad, anulaciones y reportes | Pedro Gualoto |
+| 15 | Probar modelos, socios, ahorros, créditos y controladores | Nivaldo Cantos |
+| 16 | Corregir el límite de crédito | Nivaldo Cantos |
+
+El detalle por archivo está en [PRUEBAS.md](PRUEBAS.md).
+
 ## Cómo subir cada tarea
 
 Cada integrante trabaja desde su propia cuenta y sube la parte que revisó. El texto `Closes #7` enlaza el commit con el *issue* 7 y lo cierra.
@@ -32,9 +43,9 @@ git push
 
 ## Puntos para la revisión crítica
 
-Son debilidades reales de esta versión. Elijan al menos una por integrante, corríjanla y descríbanla en el anexo.
+Son debilidades reales encontradas en la primera versión.
 
-1. **Límite de crédito** (`_motivos_rechazo` en `services/creditos.py`): compara solo el monto nuevo con los ahorros. No descuenta lo que el socio ya debe, así que los mismos ahorros respaldan varios créditos.
+1. **Límite de crédito**: corregido en la Tarea 02.04. Una prueba unitaria mostró que no descontaba lo que el socio ya debía.
 2. **Separación de funciones** (`resolver` en `services/creditos.py`): un analista puede registrar una solicitud y aprobarla él mismo.
 3. **Token de consulta** (`token_consulta` en `services/seguridad.py`): no se puede revocar antes de que venza.
 4. **Auditoría** (RNF-10): los cambios en tipos de aportación no guardan quién los hizo.

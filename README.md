@@ -1,6 +1,6 @@
 # Caja de Ahorros API
 
-Backend del Sistema de Gestión de una Caja de Ahorros. Tarea 02.03 de Ingeniería de Software, Universidad Politécnica Salesiana.
+Backend del Sistema de Gestión de una Caja de Ahorros. Tareas 02.03 y 02.04 de Ingeniería de Software, Universidad Politécnica Salesiana.
 
 **Integrantes:** Pedro Gualoto y Nivaldo Cantos
 
@@ -9,6 +9,7 @@ Backend del Sistema de Gestión de una Caja de Ahorros. Tarea 02.03 de Ingenier�
 | [SRS](docs/SRS_Tarea_02_01.docx) | 34 requerimientos funcionales y 10 no funcionales |
 | [SDD](docs/SDD_Tarea_02_02.pdf) | Arquitectura, clases, base de datos, secuencias y estados |
 | [Trazabilidad](docs/TRAZABILIDAD.md) | Dónde está cada requerimiento, y decisiones de implementación |
+| [Pruebas](docs/PRUEBAS.md) | Pruebas unitarias, cobertura y reparto |
 | [Tareas](docs/TAREAS.md) | Reparto del trabajo por integrante |
 
 ## Requerimientos
@@ -94,9 +95,11 @@ El detalle, con los archivos de cada tarea, está en [docs/TAREAS.md](docs/TAREA
 ## Pruebas
 
 ```bash
-python -m pytest                 # 49 pruebas, con casos válidos e inválidos
+python -m pytest                 # 240 pruebas: 191 unitarias y de doctest, y 49 de integración
 python scripts/prueba_carga.py   # rendimiento con 5.000 socios
 ```
+
+Las pruebas unitarias cubren el 70,7 % de los métodos y, junto con las de integración, el 96,1 %. Los comandos y el detalle están en [docs/PRUEBAS.md](docs/PRUEBAS.md).
 
 Resultado de la prueba de carga en un equipo de 2 núcleos, con 20 usuarios simultáneos:
 

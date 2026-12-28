@@ -2,7 +2,15 @@
 
 
 def cedula_valida(cedula: str) -> bool:
-    """Algoritmo módulo 10 de la cédula ecuatoriana (RF-SOC-02)."""
+    """Algoritmo módulo 10 de la cédula ecuatoriana (RF-SOC-02).
+
+    >>> cedula_valida("1710034065")
+    True
+    >>> cedula_valida("1710034064")  # dígito verificador incorrecto
+    False
+    >>> cedula_valida("9910034065")  # la provincia 99 no existe
+    False
+    """
     if len(cedula) != 10 or not (cedula.isascii() and cedula.isdigit()):
         return False
     provincia = int(cedula[:2])

@@ -11,3 +11,4 @@ reportlab==5.0.1
 # Pruebas
 pytest==9.1.1
 httpx==0.29.0
+coverage==7.18.1
