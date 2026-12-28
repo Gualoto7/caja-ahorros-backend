@@ -1,0 +1,15 @@
+[run]
+source = app
+branch = True
+
+[report]
+fail_under = 60
+show_missing = True
+skip_empty = True
+
+[json]
+output = coverage.json
+
+[html]
+directory = htmlcov
+title = Cobertura - Caja de Ahorros
