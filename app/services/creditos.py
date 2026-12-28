@@ -62,6 +62,8 @@ class CreditoService:
         if datos.plazo_meses > plazo_maximo:
             motivos.append(f"El plazo supera el máximo de {plazo_maximo} meses")
         limite = self.parametros.decimal("factor_maximo_credito") * self.cuentas.total_socio(socio.id)
+        # Los ahorros que ya respaldan otro crédito no se cuentan dos veces.
+        limite -= sum(saldo_capital(c) for c in self.creditos.filtrar(socio_id=socio.id))
         if datos.monto > limite:
             motivos.append(f"El monto supera el límite de {limite:.2f}")
         return motivos
